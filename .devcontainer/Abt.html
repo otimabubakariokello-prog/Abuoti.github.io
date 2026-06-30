@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ABT · AI LIBRA 17</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0c0f;
+      color: #e0e4e9;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.5;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      overflow-x: hidden;
+    }
+
+    /* Animated background particles */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(212, 184, 106, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(212, 184, 106, 0.03) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(212, 184, 106, 0.03) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glow lines - golden */
+    .glow-line {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 184, 106, 0.2), rgba(240, 230, 160, 0.4), rgba(212, 184, 106, 0.2), transparent);
+      margin: 30px 0;
+      position: relative;
+    }
+    .glow-line::after {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 5px;
+      background: rgba(212, 184, 106, 0.3);
+      filter: blur(4px);
+      border-radius: 50%;
+    }
+
+    /* TYPOGRAPHY - Golden & White */
+    h1, h2, h3 {
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .gradient-gold {
+      background: linear-gradient(135deg, #f5edc4 0%, #d4b86a 40%, #c4a050 70%, #b8943a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 60px rgba(212, 184, 106, 0.15);
+    }
+
+    .gradient-gold-light {
+      background: linear-gradient(135deg, #faf3d6 0%, #e8d5a0 50%, #d4b86a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 2.5rem;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-weight: 500;
+      color: #f5edc4;
+      border-left: 4px solid #d4b86a;
+      padding-left: 18px;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, #d4b86a, transparent);
+    }
+
+    /* ===== HEADER WITH ABT LOGO ===== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(212, 184, 106, 0.08);
+      flex-wrap: wrap;
+      gap: 20px;
+      position: relative;
+    }
+
+    /* ABT LOGO — exact replica from screenshot */
+    .logo-abt {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+      position: relative;
+    }
+
+    .logo-abt .abt-box {
+      position: relative;
+      background: linear-gradient(145deg, #0f141c, #1a1f2a);
+      border: 2px solid rgba(212, 184, 106, 0.25);
+      border-radius: 14px;
+      padding: 6px 18px 6px 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 0 30px rgba(212, 184, 106, 0.05), inset 0 0 30px rgba(212, 184, 106, 0.02);
+      transition: all 0.4s ease;
+    }
+
+    .logo-abt .abt-box:hover {
+      border-color: rgba(212, 184, 106, 0.5);
+      box-shadow: 0 0 50px rgba(212, 184, 106, 0.08), inset 0 0 30px rgba(212, 184, 106, 0.03);
+      transform: scale(1.02);
+    }
+
+    .logo-abt .abt-box .abt-icon {
+      font-size: 1.6rem;
+      color: #d4b86a;
+      filter: drop-shadow(0 0 8px rgba(212, 184, 106, 0.2));
+    }
+
+    .logo-abt .abt-box .abt-text {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      background: linear-gradient(135deg, #faf3d6 20%, #d4b86a 60%, #c4a050 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 20px rgba(212, 184, 106, 0.1);
+    }
+
+    .logo-abt .abt-box .glow-ring {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      background: conic-gradient(from 0deg, transparent, rgba(212, 184, 106, 0.08), transparent, rgba(212, 184, 106, 0.12), transparent);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+      padding: 2px;
+      animation: rotateGlow 8s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .logo-abt .brand-sub {
+      font-size: 0.7rem;
+      letter-spacing: 3px;
+      color: #8a7a5a;
+      text-transform: uppercase;
+      font-weight: 400;
+      border-left: 1px solid rgba(212, 184, 106, 0.15);
+      padding-left: 14px;
+    }
+
+    .badge {
+      background: rgba(212, 184, 106, 0.04);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 184, 106, 0.08);
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #e8d5a0;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+    }
+    .badge::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(212, 184, 106, 0.04), transparent, rgba(212, 184, 106, 0.06), transparent);
+      animation: rotateGlow 12s linear infinite;
+    }
+    .badge span {
+      position: relative;
+      z-index: 1;
+    }
+    .badge i {
+      color: #d4b86a;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      margin: 40px 0 60px;
+      position: relative;
+    }
+
+    .hero .hero-badge {
+      display: inline-block;
+      background: rgba(212, 184, 106, 0.06);
+      border: 1px solid rgba(212, 184, 106, 0.08);
+      padding: 6px 18px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #d4b86a;
+      margin-bottom: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .hero h1 {
+      font-size: 4.2rem;
+      font-weight: 600;
+      line-height: 1.1;
+      margin-bottom: 16px;
+      color: #ffffff;
+      letter-spacing: -1px;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, #faf3d6, #d4b86a, #b8943a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 60px rgba(212, 184, 106, 0.15);
+    }
+
+    .hero .subtitle {
+      font-size: 1.4rem;
+      color: #c4b58a;
+      max-width: 700px;
+      margin-bottom: 25px;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+    }
+    .hero .subtitle strong {
+      color: #f5edc4;
+      font-weight: 500;
+    }
+
+    .hero .hero-stats {
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      padding-top: 25px;
+      border-top: 1px solid rgba(212, 184, 106, 0.06);
+    }
+    .hero .hero-stats .stat .number {
+      font-size: 2rem;
+      font-weight: 600;
+      color: #f5edc4;
+    }
+    .hero .hero-stats .stat .label {
+      font-size: 0.8rem;
+      color: #8a7a5a;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .philosophy {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
+    .philosophy-item {
+      background: rgba(20, 25, 35, 0.5);
+      border: 1px solid rgba(212, 184, 106, 0.08);
+      padding: 10px 28px;
+      border-radius: 30px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #e8d5a0;
+      backdrop-filter: blur(4px);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .philosophy-item:hover {
+      border-color: rgba(212, 184, 106, 0.25);
+      background: rgba(20, 25, 35, 0.8);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    }
+    .philosophy-item i {
+      color: #d4b86a;
+      margin-right: 8px;
+    }
+    .philosophy-item:nth-child(1) { border-color: rgba(212, 184, 106, 0.12); }
+    .philosophy-item:nth-child(2) { border-color: rgba(212, 184, 106, 0.10); }
+    .philosophy-item:nth-child(3) { border-color: rgba(212, 184, 106, 0.08); }
+
+    /* ===== FEATURES GRID ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 50px;
+    }
+    .features-grid .feature-chip {
+      background: rgba(20, 25, 35, 0.4);
+      border: 1px solid rgba(212, 184, 106, 0.05);
+      padding: 14px 20px;
+      border-radius: 14px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #c4b58a;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(4px);
+    }
+    .features-grid .feature-chip i {
+      color: #d4b86a;
+      margin-right: 10px;
+      font-size: 1rem;
+    }
+    .features-grid .feature-chip:hover {
+      border-color: rgba(212, 184, 106, 0.15);
+      background: rgba(20, 25, 35, 0.7);
+      transform: translateY(-3px);
+    }
+
+    /* ===== LAYERS ===== */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      margin: 50px 0 60px;
+    }
+
+    .layer-card {
+      background: rgba(17, 22, 29, 0.6);
+      border: 1px solid rgba(212, 184, 106, 0.06);
+      border-radius: 24px;
+      padding: 32px 24px;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .layer-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #d4b86a, transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    .layer-card:hover::before {
+      opacity: 1;
+    }
+
+    .layer-card:hover {
+      border-color: rgba(212, 184, 106, 0.15);
+      background: rgba(20, 26, 38, 0.8);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.6);
+    }
+
+    .layer-icon {
+      font-size: 2.6rem;
+      color: #d4b86a;
+      margin-bottom: 20px;
+      display: inline-block;
+      padding: 10px;
+      background: rgba(212, 184, 106, 0.04);
+      border-radius: 16px;
+      border: 1px solid rgba(212, 184, 106, 0.04);
+    }
+
+    .layer-card h3 {
+      font-size: 2rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+      color: #f5edc4;
+    }
+    .layer-card .layer-number {
+      font-size: 0.7rem;
+      color: #d4b86a;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .mission {
+      color: #c4b58a;
+      font-weight: 400;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(212, 184, 106, 0.04);
+    }
+
+    .layer-card ul {
+      list-style: none;
+      color: #c4b58a;
+    }
+    .layer-card li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+    .layer-card li i {
+      color: #d4b86a;
+      font-size: 0.8rem;
+      width: 18px;
+    }
+
+    /* ===== STEPS ===== */
+    .steps {
+      background: rgba(14, 19, 26, 0.5);
+      border-radius: 32px;
+      padding: 40px;
+      margin: 40px 0;
+      border: 1px solid rgba(212, 184, 106, 0.05);
+      backdrop-filter: blur(8px);
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      background: linear-gradient(145deg, #1e1b12, #14110a);
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: #d4b86a;
+      flex-shrink: 0;
+      border: 1px solid rgba(212, 184, 106, 0.08);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .step-content h4 {
+      font-size: 1.4rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #f5edc4;
+    }
+    .step-content p {
+      color: #c4b58a;
+    }
+
+    .permission-box {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .enable, .disable {
+      background: rgba(15, 26, 31, 0.4);
+      padding: 14px 24px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 184, 106, 0.04);
+      backdrop-filter: blur(4px);
+    }
+    .enable i { color: #6aad7a; margin-right: 8px; }
+    .disable i { color: #c45a5a; margin-right: 8px; }
+    .enable strong, .disable strong { color: #f5edc4; }
+    .enable { border-left: 3px solid #6aad7a; }
+    .disable { border-left: 3px solid #c45a5a; }
+
+    .warning-note {
+      background: rgba(42, 32, 26, 0.4);
+      border-left: 4px solid #d4b86a;
+      padding: 18px 22px;
+      border-radius: 12px;
+      margin-top: 25px;
+      color: #e8d5a0;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(212, 184, 106, 0.06);
+    }
+    .warning-note i {
+      color: #d4b86a;
+      margin-right: 12px;
+    }
+
+    /* ===== PRICING ===== */
+    .two-column {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 35px;
+      margin: 45px 0;
+    }
+
+    .pricing-card, .profit-card {
+      background: rgba(16, 22, 30, 0.5);
+      border-radius: 28px;
+      padding: 32px;
+      border: 1px solid rgba(212, 184, 106, 0.05);
+      backdrop-filter: blur(8px);
+      transition: all 0.4s ease;
+    }
+    .pricing-card:hover, .profit-card:hover {
+      border-color: rgba(212, 184, 106, 0.12);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px -12px rgba(0,0,0,0.5);
+    }
+
+    .pricing-card h3, .profit-card h3 {
+      color: #e8d5a0;
+      letter-spacing: 2px;
+      font-weight: 400;
+    }
+
+    .price-tag {
+      font-size: 3.4rem;
+      font-weight: 700;
+      margin: 16px 0 6px;
+      background: linear-gradient(135deg, #faf3d6, #d4b86a, #b8943a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .profit-split {
+      font-size: 2.6rem;
+      font-weight: 500;
+      margin: 15px 0;
+      line-height: 1.3;
+    }
+    .user-share { color: #f5edc4; }
+    .abt-share { color: #d4b86a; }
+
+    /* ===== SECURITY ===== */
+    .security-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      background: rgba(12, 16, 23, 0.4);
+      border-radius: 24px;
+      padding: 32px;
+      margin: 30px 0;
+      border: 1px solid rgba(212, 184, 106, 0.03);
+      backdrop-filter: blur(4px);
+    }
+    .security-grid h4 {
+      color: #f5edc4;
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+    .security-grid h4 i {
+      color: #d4b86a;
+      margin-right: 10px;
+    }
+    .security-grid p {
+      color: #c4b58a;
+    }
+    .security-grid ul li {
+      color: #c4b58a;
+      margin-bottom: 6px;
+    }
+    .security-grid ul li i {
+      color: #d4b86a;
+      margin-right: 10px;
+    }
+
+    /* ===== VISION ===== */
+    .vision-block {
+      background: rgba(11, 17, 25, 0.5);
+      border-radius: 28px;
+      padding: 40px;
+      text-align: center;
+      margin: 40px 0;
+      border: 1px solid rgba(212, 184, 106, 0.04);
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .vision-block::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at center, rgba(212, 184, 106, 0.02), transparent 70%);
+      pointer-events: none;
+    }
+    .vision-block * { position: relative; z-index: 1; }
+    .vision-block h3 {
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: #f5edc4;
+    }
+    .vision-block p {
+      color: #c4b58a;
+      font-size: 1.2rem;
+      margin: 18px 0;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer-brand {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .footer-brand .abt-footer {
+      font-size: 3rem;
+      font-weight: 300;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg, #faf3d6, #d4b86a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .footer-brand p {
+      color: #8a7a5a;
+      letter-spacing: 2px;
+    }
+
+    hr {
+      border-color: rgba(212, 184, 106, 0.04);
+      margin: 35px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #6a5f4a;
+      padding: 30px 0;
+      letter-spacing: 0.5px;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 2.8rem; }
+      .two-column { grid-template-columns: 1fr; }
+      .section-title { font-size: 1.6rem; }
+      .logo-abt .abt-box { padding: 4px 12px 4px 10px; }
+      .logo-abt .abt-box .abt-text { font-size: 1.8rem; letter-spacing: 4px; }
+      .logo-abt .abt-box .abt-icon { font-size: 1.2rem; }
+      .logo-abt .brand-sub { font-size: 0.6rem; padding-left: 10px; }
+      .badge { font-size: 0.65rem; padding: 6px 14px; }
+      .step-item { flex-direction: column; gap: 12px; }
+      .step-number { width: 40px; height: 40px; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER with ABT logo (exact replica from screenshot) -->
+  <header>
+    <a href="#" class="logo-abt" style="text-decoration:none;">
+      <div class="abt-box">
+        <i class="fas fa-bolt abt-icon"></i>
+        <span class="abt-text">ABT</span>
+        <div class="glow-ring"></div>
+      </div>
+      <span class="brand-sub">AI LIBRA 17</span>
+    </a>
+    <div class="badge">
+      <span><i class="fas fa-robot" style="margin-right: 8px;"></i> INTELLIGENCE IN EVERY MOVE</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge"><i class="fas fa-bolt" style="margin-right: 6px;"></i> NEXT-GEN AUTOMATION</div>
+    <h1>
+      <span class="gradient-gold">AI LIBRA 17</span><br>
+      <span class="highlight">BOT</span>
+    </h1>
+    <div class="subtitle">
+      A Flagship Automated Trading System by <strong>ABT</strong><br>
+      Engineering Intelligent Systems for Tomorrow
+    </div>
+    <p style="font-size: 1.1rem; max-width: 650px; color: #c4b58a; margin: 10px 0 20px; line-height: 1.6;">
+      This is not a manual trading tool. It is an automated intelligence system designed to analyze markets,
+      detect opportunities, and execute trades using structured logic and disciplined risk management.
+    </p>
+    <div class="philosophy">
+      <span class="philosophy-item"><i class="fas fa-shield-alt"></i> SURVIVE</span>
+      <span class="philosophy-item"><i class="fas fa-lock"></i> PROTECT</span>
+      <span class="philosophy-item"><i class="fas fa-rocket"></i> GROW</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="number">24/7</span><span class="label">Market Monitoring</span></div>
+      <div class="stat"><span class="number">3</span><span class="label">Intelligence Layers</span></div>
+      <div class="stat"><span class="number">0%</span><span class="label">Emotion Trading</span></div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <div class="features-grid">
+    <div class="feature-chip"><i class="fas fa-chart-line"></i> Market Structure Analysis</div>
+    <div class="feature-chip"><i class="fas fa-filter"></i> Low-Quality Filter</div>
+    <div class="feature-chip"><i class="fas fa-balance-scale"></i> Strict Risk Rules</div>
+    <div class="feature-chip"><i class="fas fa-check-circle"></i> Valid Opportunity Execution</div>
+    <div class="feature-chip"><i class="fas fa-eye"></i> Continuous Monitoring</div>
+    <div class="feature-chip"><i class="fas fa-file-alt"></i> Performance Recording</div>
+  </div>
+
+  <!-- LAYERS -->
+  <h2 class="section-title">THREE INTELLIGENCE LAYERS</h2>
+  <div class="layers-grid">
+    <div class="layer-card">
+      <div class="layer-icon"><i class="fas fa-satellite-dish"></i></div>
+      <div class="layer-number">LAYER 01</div>
+      <h3>Alien 1</h3>
+      <div class="mission">Market Observer</div>
+      <ul>
+        <li><i class="fas fa-chevron-right"></i> Trend Detection</li>
+        <li><i class="fas fa-chevron-right"></i> Volatility Analysis</li>
+        <li><i class="fas fa-chevron-right"></i> Price Action</li>
+        <li><i class="fas fa-chevron-right"></i> Market Structure</li>
+      </ul>
+      <p style="margin-top:16px; color:#8a7a5a; font-size:0.85rem; letter-spacing:0.5px;"><strong style="color:#c4b58a;">Mission:</strong> Understand the market</p>
+    </div>
+    <div class="layer-card">
+      <div class="layer-icon"><i class="fas fa-microchip"></i></div>
+      <div class="layer-number">LAYER 02</div>
+      <h3>Alien 2</h3>
+      <div class="mission">Decision Engine</div>
+      <p style="color:#c4b58a; margin-bottom:12px;">Evaluates trading opportunities based on strategy logic.</p>
+      <ul>
+        <li><i class="fas fa-chevron-right"></i> Signal Validation</li>
+        <li><i class="fas fa-chevron-right"></i> Entry Logic</li>
+        <li><i class="fas fa-chevron-right"></i> Setup Scoring</li>
+      </ul>
+      <p style="margin-top:16px; color:#8a7a5a; font-size:0.85rem; letter-spacing:0.5px;"><strong style="color:#c4b58a;">Mission:</strong> Identify valid setups</p>
+    </div>
+    <div class="layer-card">
+      <div class="layer-icon"><i class="fas fa-shield-halved"></i></div>
+      <div class="layer-number">LAYER 03</div>
+      <h3>Alien 3</h3>
+      <div class="mission">Risk Commander</div>
+      <ul>
+        <li><i class="fas fa-chevron-right"></i> Position Sizing</li>
+        <li><i class="fas fa-chevron-right"></i> Stop Loss</li>
+        <li><i class="fas fa-chevron-right"></i> Take Profit</li>
+        <li><i class="fas fa-chevron-right"></i> Risk Exposure</li>
+        <li><i class="fas fa-chevron-right"></i> Black Swan Protection</li>
+      </ul>
+      <p style="margin-top:16px; color:#8a7a5a; font-size:0.85rem; letter-spacing:0.5px;"><strong style="color:#c4b58a;">Mission:</strong> Protect capital</p>
+    </div>
+  </div>
+
+  <!-- HOW TO CONNECT -->
+  <h2 class="section-title">CONNECT AI LIBRA 17</h2>
+  <div class="steps">
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-number">01</div>
+        <div class="step-content">
+          <h4>Create API Keys</h4>
+          <p>From your exchange or broker. Generate a unique key pair with the right permissions.</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">02</div>
+        <div class="step-content">
+          <h4>Set Permissions</h4>
+          <div class="permission-box">
+            <div class="enable">
+              <i class="fas fa-check-circle"></i> <strong>ENABLE:</strong><br>
+              • Read market data<br>
+              • Trading permission
+            </div>
+            <div class="disable">
+              <i class="fas fa-times-circle"></i> <strong>DISABLE:</strong><br>
+              • Withdrawal permission <span style="color:#c45a5a; font-weight:bold;">(MANDATORY)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-number">03</div>
+        <div class="step-content">
+          <h4>Send API Keys</h4>
+          <p>Provide your API key and secret key for system connection. <br><span style="color:#b8a880;">Withdrawal access is NEVER required.</span></p>
+        </div>
+      </div>
+    </div>
+    <div class="warning-note">
+      <i class="fas fa-exclamation-triangle"></i> <strong>NOTE:</strong> Withdrawal permission must remain OFF. ABT never requests withdrawal access.
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="two-column">
+    <div class="pricing-card">
+      <h3>PRICING MODEL</h3>
+      <div class="price-tag">FREE</div>
+      <p style="font-size:1.2rem; margin-bottom:14px; color:#c4b58a;">AI LIBRA 17 BOT IS FREE TO USE</p>
+      <p style="color:#c4b58a;"><i class="fas fa-check" style="color:#6aad7a; margin-right:10px;"></i> No registration fee</p>
+      <p style="color:#c4b58a;"><i class="fas fa-check" style="color:#6aad7a; margin-right:10px;"></i> No subscription fee</p>
+      <p style="color:#c4b58a;"><i class="fas fa-check" style="color:#6aad7a; margin-right:10px;"></i> No upfront cost</p>
+    </div>
+    <div class="profit-card">
+      <h3>PROFIT SHARING</h3>
+      <p style="margin:12px 0; color:#c4b58a;">When system generates <strong style="color:#f5edc4;">NET REALIZED PROFIT</strong>:</p>
+      <div class="profit-split">
+        <span class="user-share">USER → 54%</span><br>
+        <span class="abt-share">ABT → 46%</span>
+      </div>
+      <p style="color:#c4b58a; font-size:0.95rem;">ABT share supports maintenance, AI improvements, security, and infrastructure.</p>
+      <p style="margin-top:15px; font-weight:500; color:#f5edc4;"><i class="far fa-smile" style="margin-right:8px;"></i> If no profit is made, no fee is charged.</p>
+    </div>
+  </div>
+
+  <!-- SECURITY -->
+  <h2 class="section-title">SECURITY & TERMS</h2>
+  <div class="security-grid">
+    <div style="flex:1; min-width:240px;">
+      <h4><i class="fas fa-lock"></i> SECURITY NOTICE</h4>
+      <p>Users are fully responsible for:</p>
+      <ul style="list-style:none; margin-top:10px;">
+        <li><i class="fas fa-check-circle"></i> API key safety</li>
+        <li><i class="fas fa-check-circle"></i> Account security</li>
+        <li><i class="fas fa-check-circle"></i> Permission settings</li>
+      </ul>
+      <p style="margin-top:18px; background:rgba(31,26,26,0.3); padding:12px 16px; border-radius:10px; border-left:3px solid #c45a5a;">
+        <i class="fas fa-ban" style="color:#c45a5a; margin-right:10px;"></i> Always ensure: Withdrawal permission is OFF
+      </p>
+    </div>
+    <div style="flex:1; min-width:240px;">
+      <h4><i class="fas fa-file-contract"></i> TERMS & CONDITIONS</h4>
+      <p>Trading involves risk. Losses are possible.<br>AI LIBRA 17 does not guarantee profits.</p>
+      <p style="margin-top:14px;">Users are responsible for trading decisions, account monitoring, risk understanding, and legal compliance.</p>
+      <p style="margin-top:14px; font-weight:500; color:#f5edc4;">This system is NOT financial advice.</p>
+      <p style="font-size:0.9rem; margin-top:16px; color:#8a7a5a;">ABT is not liable for losses, downtime, or market events.</p>
+    </div>
+  </div>
+
+  <!-- VISION -->
+  <div class="vision-block">
+    <h3>ABT VISION</h3>
+    <p>
+      To build intelligent systems that improve decision-making through Artificial Intelligence and disciplined engineering.
+    </p>
+    <div style="font-weight:500; letter-spacing:3px; word-spacing:10px; color:#f5edc4; margin-top:20px; font-size:1.1rem;">
+      SURVIVE <span style="color:#d4b86a;">→</span> PROTECT <span style="color:#d4b86a;">→</span> GROW
+    </div>
+  </div>
+
+  <div class="glow-line"></div>
+
+  <!-- FOOTER BRAND -->
+  <div class="footer-brand">
+    <div style="display:flex; align-items:center; justify-content:center; gap:20px; flex-wrap:wrap;">
+      <i class="fas fa-bolt" style="font-size:2.5rem; color:#d4b86a;"></i>
+      <span class="abt-footer">ABT</span>
+    </div>
+    <p>Engineering Intelligence. Building the Future.</p>
+    <p style="font-size:1.2rem; font-weight:500; margin-top:12px; background:linear-gradient(135deg,#faf3d6,#d4b86a); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:1px;">
+      AI LIBRA 17 BOT — Intelligence in Every Move
+    </p>
+  </div>
+
+  <footer>
+    <i class="far fa-copyright"></i> ABT · AI LIBRA 17 Automated Trading System. All rights reserved. <br>
+    Risk Disclosure: Trading involves substantial risk. Past performance does not guarantee future results. 
+    For more information contact:+256708360091(c.e.o) or by Gmail: otimabubakariokello@gmail.com
+  </footer>
+</div>
+</body>
+</html>
